@@ -1,0 +1,43 @@
+using System;
+// Independent .NET 10 console example, version 1.
+const int QuestionCount = 5;
+Random random = new Random();
+
+int score = 0;
+
+
+Console.WriteLine("MATHS QUEST");
+
+Console.ResetColor();
+Console.WriteLine("Answer five addition questions. Take your time!");
+for (int i = 1; i <= QuestionCount; i++)
+{
+    int first = random.Next(1, 11);
+    int second = random.Next(1, 11);
+    Console.WriteLine($"\nQuestion {i} of {QuestionCount} | Score: {score}");
+    
+    
+    Console.Write($"{first} + {second} = ");
+    int answer;
+    while (true)
+    {
+        string? input = Console.ReadLine();
+        if (input == null) return;
+        if (int.TryParse(input, out answer)) break;
+        Console.Write("Please enter a whole number: ");
+    }
+    // Valid input is not necessarily a correct answer.
+    bool correct = answer == first + second;
+    
+    if (correct)
+    {
+        score++;
+        Console.WriteLine("Great work! Correct!");
+    }
+    else
+        Console.WriteLine($"Good try! The answer is {first + second}.");
+    Console.ResetColor();
+}
+Console.WriteLine($"Well done! You scored {score} out of {QuestionCount}.");
+
+
